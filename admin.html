@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | VISION TECHNOLOGY</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="vt-header">
+    <div class="vt-container vt-header-inner">
+      <div class="logo">
+        <span class="logo-mark">VT</span>
+        <div class="logo-text">
+          <div class="logo-title">VISION TECHNOLOGY</div>
+          <div class="logo-sub">Admin Dashboard</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="vt-container">
+      <section id="admin-login-section" class="card" style="max-width: 420px; margin: 0 auto 2rem;">
+        <h2>Admin Login</h2>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.9rem;">
+          Enter the admin password to manage courses, students, demos, and invoices.
+        </p>
+        <form id="admin-login-form" class="vt-form">
+          <div class="form-group">
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-small">Login</button>
+          <p id="admin-login-message" class="form-message"></p>
+        </form>
+      </section>
+
+      <section id="admin-panel" style="display: none;">
+        <h2 class="section-title">Dashboard</h2>
+        <p class="section-subtitle">
+          Manage courses, leads, demo bookings, and invoices. All changes are reflected instantly on the public site.
+        </p>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>Courses</h3>
+            <p class="section-subtitle">Add or edit courses shown on the public website and demo form.</p>
+            <button class="btn btn-small btn-outline" data-admin-tab="courses">Open Courses</button>
+          </article>
+          <article class="card">
+            <h3>Students & Leads</h3>
+            <p class="section-subtitle">View and update enquiries coming from contact and demo forms.</p>
+            <button class="btn btn-small btn-outline" data-admin-tab="students">Open Students</button>
+          </article>
+          <article class="card">
+            <h3>Demo Bookings</h3>
+            <p class="section-subtitle">Track demo requests and update their status.</p>
+            <button class="btn btn-small btn-outline" data-admin-tab="demos">Open Demos</button>
+          </article>
+          <article class="card">
+            <h3>Invoices</h3>
+            <p class="section-subtitle">Create invoices for training or outsourcing and download PDFs.</p>
+            <button class="btn btn-small btn-outline" data-admin-tab="invoices">Open Invoices</button>
+          </article>
+        </div>
+
+        <section id="admin-courses" class="section">
+          <h3 class="section-title">Courses</h3>
+          <form id="course-form" class="vt-form">
+            <div class="form-group">
+              <label for="course-name">Name</label>
+              <input id="course-name" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="course-category">Category</label>
+              <input id="course-category" name="category" />
+            </div>
+            <div class="form-group">
+              <label for="course-description">Description</label>
+              <textarea id="course-description" name="description" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="course-duration">Duration</label>
+              <input id="course-duration" name="duration" />
+            </div>
+            <div class="form-group">
+              <label for="course-price">Price</label>
+              <input id="course-price" name="price" type="number" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label for="course-mode">Mode</label>
+              <input id="course-mode" name="mode" placeholder="Online / Offline / Hybrid" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-small">Add Course</button>
+            <p id="course-message" class="form-message"></p>
+          </form>
+          <table id="courses-table" class="admin-table"></table>
+        </section>
+
+        <section id="admin-students" class="section">
+          <h3 class="section-title">Students & Leads</h3>
+          <table id="students-table" class="admin-table"></table>
+        </section>
+
+        <section id="admin-demos" class="section">
+          <h3 class="section-title">Demo Bookings</h3>
+          <table id="demos-table" class="admin-table"></table>
+        </section>
+
+        <section id="admin-invoices" class="section">
+          <h3 class="section-title">Invoices</h3>
+          <form id="invoice-form" class="vt-form">
+            <div class="form-group">
+              <label for="inv-client-name">Client Name</label>
+              <input id="inv-client-name" name="client_name" required />
+            </div>
+            <div class="form-group">
+              <label for="inv-client-email">Client Email</label>
+              <input id="inv-client-email" name="client_email" type="email" />
+            </div>
+            <div class="form-group">
+              <label for="inv-description">Service Description</label>
+              <textarea id="inv-description" name="service_description" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="inv-amount">Amount</label>
+              <input id="inv-amount" name="amount" type="number" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="inv-currency">Currency</label>
+              <input id="inv-currency" name="currency" value="INR" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-small">Create Invoice</button>
+            <p id="invoice-message" class="form-message"></p>
+          </form>
+          <table id="invoices-table" class="admin-table"></table>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISION TECHNOLOGY Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="vt-header">
+    <div class="vt-container vt-header-inner">
+      <div class="logo">
+        <span class="logo-mark">VT</span>
+        <div class="logo-text">
+          <div class="logo-title">VISION TECHNOLOGY</div>
+          <div class="logo-sub">Admin Dashboard</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="vt-container">
+      <section id="admin-login-section" class="card" style="max-width: 420px; margin: 0 auto 2rem;">
+        <h2 style="margin-top:0;">Admin Login</h2>
+        <p style="font-size:0.85rem; color:var(--muted);">
+          Enter the shared admin secret to manage courses, students, demo bookings, and invoices.
+        </p>
+        <form id="admin-login-form" class="vt-form">
+          <div class="form-group">
+            <label for="admin-secret">Admin Secret</label>
+            <input type="password" id="admin-secret" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-small">Login</button>
+          <p id="admin-login-message" class="form-message"></p>
+        </form>
+      </section>
+
+      <section id="admin-dashboard" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h2 class="section-title" style="margin-bottom:0;">Admin Dashboard</h2>
+          <button id="admin-logout" class="btn btn-outline btn-small">Logout</button>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+          <p style="font-size:0.8rem; color:var(--muted); margin:0;">
+            Use the tabs below to manage courses, student leads, demo bookings, and invoices. All changes are saved to the live database.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+          <nav style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button class="btn btn-small btn-outline admin-tab active" data-target="tab-courses">Courses</button>
+            <button class="btn btn-small btn-outline admin-tab" data-target="tab-students">Students / Leads</button>
+            <button class="btn btn-small btn-outline admin-tab" data-target="tab-demos">Demo Bookings</button>
+            <button class="btn btn-small btn-outline admin-tab" data-target="tab-invoices">Invoices</button>
+          </nav>
+        </div>
+
+        <section id="tab-courses" class="admin-tab-panel">
+          <div class="two-col" style="gap:1.4rem;">
+            <div>
+              <h3>Courses</h3>
+              <div id="admin-courses-list" style="font-size:0.8rem;"></div>
+            </div>
+            <div>
+              <h3>Add / Edit Course</h3>
+              <form id="admin-course-form" class="vt-form">
+                <input type="hidden" id="course-id" />
+                <div class="form-group">
+                  <label for="course-name">Name</label>
+                  <input type="text" id="course-name" required />
+                </div>
+                <div class="form-group">
+                  <label for="course-category">Category</label>
+                  <input type="text" id="course-category" placeholder="Robotics, Networking..." />
+                </div>
+                <div class="form-group">
+                  <label for="course-description">Description</label>
+                  <textarea id="course-description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="course-duration">Duration</label>
+                  <input type="text" id="course-duration" placeholder="3 Months" />
+                </div>
+                <div class="form-group">
+                  <label for="course-price">Price (INR)</label>
+                  <input type="number" id="course-price" />
+                </div>
+                <div class="form-group">
+                  <label for="course-mode">Mode</label>
+                  <input type="text" id="course-mode" placeholder="Online / Offline" />
+                </div>
+                <div class="form-group">
+                  <label for="course-tags">Tags</label>
+                  <input type="text" id="course-tags" placeholder="ccna, ai, robotics" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-small">Save Course</button>
+                <button type="button" id="course-reset" class="btn btn-outline btn-small">Reset</button>
+                <p id="course-message" class="form-message"></p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-students" class="admin-tab-panel" style="display:none;">
+          <h3>Students & Leads</h3>
+          <div id="admin-students-list" style="font-size:0.8rem;"></div>
+        </section>
+
+        <section id="tab-demos" class="admin-tab-panel" style="display:none;">
+          <h3>Demo Bookings</h3>
+          <div id="admin-demos-list" style="font-size:0.8rem;"></div>
+        </section>
+
+        <section id="tab-invoices" class="admin-tab-panel" style="display:none;">
+          <div class="two-col" style="gap:1.4rem;">
+            <div>
+              <h3>Invoices</h3>
+              <div id="admin-invoices-list" style="font-size:0.8rem;"></div>
+            </div>
+            <div>
+              <h3>Create Invoice</h3>
+              <form id="admin-invoice-form" class="vt-form">
+                <div class="form-group">
+                  <label for="invoice-client-name">Client Name</label>
+                  <input type="text" id="invoice-client-name" required />
+                </div>
+                <div class="form-group">
+                  <label for="invoice-client-email">Client Email</label>
+                  <input type="email" id="invoice-client-email" />
+                </div>
+                <div class="form-group">
+                  <label for="invoice-description">Service Description</label>
+                  <textarea id="invoice-description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="invoice-amount">Amount</label>
+                  <input type="number" id="invoice-amount" required />
+                </div>
+                <div class="form-group">
+                  <label for="invoice-currency">Currency</label>
+                  <input type="text" id="invoice-currency" value="INR" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-small">Create Invoice</button>
+                <p id="invoice-message" class="form-message"></p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,22 @@
+{
+  "name": "vision-technology-site",
+  "version": "1.0.0",
+  "description": "VISION TECHNOLOGY training and outsourcing website with Node.js, Express, SQL, and modern frontend.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0",
+    "pdfkit": "^0.15.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
+
+
